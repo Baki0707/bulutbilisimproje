@@ -61,6 +61,25 @@ jobs:
               body: output
             })
 
+      - name: Sapma Sonucunu Ozete Yaz
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          PLAN: ${{ steps.plan.outputs.stdout }}
+          KOD: ${{ steps.plan.outputs.exitcode }}
+        run: |
+          case "$KOD" in
+            0) SONUC="Sapma yok: gerçek kaynaklar kodla aynı." ;;
+            2) SONUC="Sapma bulundu: gerçek kaynaklar koddan farklı." ;;
+            *) SONUC="Plan çalışmadı, sapma denetlenemedi." ;;
+          esac
+          {
+            echo "### $SONUC"
+            echo "Denetim zamanı: $(TZ=Europe/Istanbul date '+%d.%m.%Y %H:%M')"
+            echo '```terraform'
+            echo "$PLAN"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
       # continue-on-error hatayı gizlemesin: plan hata verdiyse iş kırmızı biter
       - name: Plan Hata Verdiyse Durdur
         if: steps.plan.outcome == 'failure'
