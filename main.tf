@@ -1,4 +1,6 @@
 terraform {
+  required_version = ">= 1.10"
+
   required_providers {
     cloudflare = {
       source  = "cloudflare/cloudflare"
@@ -13,6 +15,7 @@ terraform {
     bucket                      = "opentofu-state"
     key                         = "terraform.tfstate"
     region                      = "auto"
+    use_lockfile                = true
     use_path_style              = true
     skip_credentials_validation = true
     skip_metadata_api_check     = true
