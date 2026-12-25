@@ -1,0 +1,7 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+
+# Rapor taslağı ad ve öğrenci numarası içerir, depoya girmez
+rapor/
