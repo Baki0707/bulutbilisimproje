@@ -1,4 +1,3 @@
-
 terraform {
   required_providers {
     cloudflare = {
@@ -7,22 +6,25 @@ terraform {
     }
   }
 
+  # State dosyası R2'deki "opentofu-state" kovasında durur.
+  # R2 adresi hesap kimliğini içerdiği için koda yazılmaz;
+  # AWS_ENDPOINT_URL_S3 ortam değişkeninden okunur.
   backend "s3" {
     bucket                      = "opentofu-state"
     key                         = "terraform.tfstate"
     region                      = "auto"
-    endpoints                   = { s3 = "https://HESAP_KIMLIGI.r2.cloudflarestorage.com" }
+    use_path_style              = true
     skip_credentials_validation = true
     skip_metadata_api_check     = true
     skip_region_validation      = true
     skip_requesting_account_id  = true
     skip_s3_checksum            = true
-    use_path_style              = true
   }
 }
 
 variable "cloudflare_account_id" {
-  type = string
+  type      = string
+  sensitive = true
 }
 
 provider "cloudflare" {}
