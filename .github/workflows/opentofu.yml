@@ -27,9 +27,14 @@ jobs:
 
       - name: OpenTofu Kur
         uses: opentofu/setup-opentofu@v1
+        with:
+          tofu_version: 1.13.13
 
       - name: OpenTofu Init
         run: tofu init -input=false
+
+      - name: Surumleri Yaz
+        run: tofu version
 
       # Çıkış kodu: 0 = fark yok, 2 = fark var, 1 = hata
       - name: OpenTofu Plan (PR veya Elle Tetikleme)
